@@ -2,6 +2,9 @@
   <img src="https://raw.githubusercontent.com/juju35/ha-sewing-card/main/images/icon.svg" alt="Sewing Studio Card" width="128" height="128">
 </p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-sewing-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 <h1 align="center">Sewing Studio Card</h1>
 
 <p align="center">
@@ -17,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=juju35&repository=ha-sewing-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in Marketplace"></a>
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-sewing-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in Marketplace"></a>
 </p>
 
 | Card | Type | What it shows |
@@ -48,7 +51,7 @@
 
 ### Via the Marketplace (recommended)
 
-<a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=juju35&repository=ha-sewing-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in Marketplace"></a>
+<a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-sewing-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in Marketplace"></a>
 
 Then click **Install** and restart Home Assistant.
 
