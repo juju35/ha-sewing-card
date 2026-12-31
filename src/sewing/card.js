@@ -38,14 +38,9 @@ export class SewingCard extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._uid = `sw${++uidSeq}`;
     this._content = null;
+    this._hassSig = null;
     this._needleReset = false;
     this.open = false;
-    this._onOutside = (ev) => {
-      if (this.open && !ev.composedPath().includes(this)) {
-        this.open = false;
-        this._render();
-      }
-    };
   }
 
   setConfig(config) {
@@ -57,6 +52,10 @@ export class SewingCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (!this._config) return;
+    const sig = [hass?.language, Boolean(hass?.themes?.darkMode)];
+    if (this._hassSig && sig.every((v, i) => v === this._hassSig[i])) return;
+    this._hassSig = sig;
     this._render();
   }
 
@@ -69,12 +68,10 @@ export class SewingCard extends HTMLElement {
   }
 
   connectedCallback() {
-    document.addEventListener("click", this._onOutside);
     this._render();
   }
 
   disconnectedCallback() {
-    document.removeEventListener("click", this._onOutside);
   }
 
   _fill(className, html) {
