@@ -1,0 +1,9 @@
+import "./card-picker.js";
+import "./sewing/i18n/strings.js";
+import "./sewing/model.js";
+import "./sewing/styles.js";
+import "./sewing/scene.js";
+import "./sewing/card.js";
+import "./sewing/mini.js";
+import "./sewing/editor.js";
+import "./sewing/register.js";
