@@ -1,32 +1,23 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/juju35/ha-sewing-card/main/images/icon.svg" alt="Sewing Studio Card" width="128" height="128">
-</p>
+# ha-sewing-card
+
+<!-- ha-marketplace:exclude-start -->
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![HACS Validation](https://github.com/juju35/ha-sewing-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-sewing-card/actions/workflows/hacs.yml)
+[![Validate](https://github.com/juju35/ha-sewing-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-sewing-card/actions/workflows/validate.yml)
+[![Lint](https://github.com/juju35/ha-sewing-card/actions/workflows/lint.yml/badge.svg)](https://github.com/juju35/ha-sewing-card/actions/workflows/lint.yml)
+[![Release](https://img.shields.io/github/v/release/juju35/ha-sewing-card)](https://github.com/juju35/ha-sewing-card/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-sewing-card/blob/main/LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
+
+<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-sewing-card/main/images/icon.svg" alt="Sewing Card" width="120"></p>
 
 <p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-sewing-card">star on GitHub ⭐</a><br>
 <a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
-<h1 align="center">Sewing Studio Card</h1>
+Lovelace card to match sewing patterns with your fabric and thread stash and track machine needle hours.
 
-<p align="center">
-  Lovelace card for a sewing studio in Home Assistant: fabric and thread stock, patterns, machine hours and needle changes.
-</p>
-
-<p align="center">
-  <a href="https://github.com/juju35/ha-sewing-card/releases"><img src="https://img.shields.io/github/v/release/juju35/ha-sewing-card?style=flat-square" alt="Release"></a>
-  <a href="https://github.com/juju35/ha-sewing-card/blob/main/LICENSE"><img src="https://img.shields.io/github/license/juju35/ha-sewing-card?style=flat-square" alt="License"></a>
-  <a href="https://github.com/juju35/ha-sewing-card/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/juju35/ha-sewing-card/validate.yml?branch=main&label=validate&style=flat-square" alt="Validate"></a>
-  <a href="https://github.com/juju35/ha-sewing-card/actions/workflows/hacs.yml"><img src="https://img.shields.io/github/actions/workflow/status/juju35/ha-sewing-card/hacs.yml?branch=main&label=Marketplace&style=flat-square" alt="Marketplace"></a>
-  <a href="https://buymeacoffee.com/julienstep9"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=flat-square&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"></a>
-</p>
-
-<p align="center">
-  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-sewing-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in Marketplace"></a>
-</p>
-
-| Card | Type | What it shows |
-|---|---|---|
-| Sewing Studio | `custom:sewing-card` | Full studio card with 3 layouts (`patterns`, `stock`, `machine`), fabric/thread matching and needle-change tracking |
-| Sewing Studio Mini | `custom:sewing-mini-card` | Compact 90 px illustrated header with status pill and detail button to open the full card |
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-sewing-card&category=plugin)
 
 ## Features
 
@@ -140,14 +131,14 @@ The card follows Home Assistant's language across 22 languages:
 
 | Language | Code |
 |---|---|
-| French | `fr` |
+| Français | `fr` |
 | English | `en` |
-| German | `de` |
-| Spanish | `es` |
-| Italian | `it` |
-| Dutch | `nl` |
-| Portuguese | `pt` |
-| Polish | `pl` |
+| Deutsch | `de` |
+| Español | `es` |
+| Italiano | `it` |
+| Nederlands | `nl` |
+| Português (Portugal) | `pt` |
+| Polski | `pl` |
 | Serbian (Cyrillic) | `sr` |
 | Serbian (Latin) | `sr-Latn` |
 | Romanian | `ro` |
