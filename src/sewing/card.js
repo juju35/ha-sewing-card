@@ -88,7 +88,7 @@ export class SewingCard extends CardBase {
     const tone = machine.tone;
 
     const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}`;
-    const art = cfg.illustration ? `${sewingScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : "";
+    const art = cfg.illustration ? `${sewingScene({ night, uid: this._uid, needle: machine.tone })}<div class="scrim"></div>` : "";
     const head = `<div class="head">
         <div class="badge">${svgPath(SW_ICONS.scissors)}</div>
         <div class="titles">

@@ -8,3 +8,4 @@
 - **Ready or missing** at a glance, pattern by pattern.
 - **Needle changed in one tap**: the counter of the machine is noted in a number helper, and the needle starts again from zero.
 - **Visual editor** for both cards, light and dark themes, 22 languages.
+- **A header that follows the machine**: the needle turns amber once worn, and red when it has to be changed.

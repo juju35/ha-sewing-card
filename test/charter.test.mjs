@@ -35,17 +35,24 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["patterns", "stock", "machine"]) {
-    for (const night of [false, true]) {
-      const svg = sewingScene({ layout, night, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const state = { night, needle: "amber" };
+    const svg = sewingScene({ ...state, uid: "t1" });
+    assert.ok(svg.includes('viewBox="0 0 520 90"') && svg.includes('id="t1sky"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(!sewingScene({ ...state, uid: "t2" }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  const scene = (needle) => sewingScene({ night: false, uid: "t1", needle });
+  assert.equal(scene("ok"), scene("idle"));
+  assert.ok(scene("alert").includes("#e5383b") && scene("amber").includes("#f0a030"));
 });
 
 test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
   const veil = mod.SW_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
-  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+  assert.match(veil, /inset: 0 0 8px;/);
 });

@@ -31,6 +31,7 @@ Lovelace card to match sewing patterns with your fabric and thread stash and tra
 - Visual editor for both cards
 - Light and dark themes
 - 22 languages, those of Home Assistant; English is used for the others
+- **A header that follows the machine**: the needle turns amber once worn, and red when it has to be changed
 - No external dependency: the scenes and the icons are drawn in SVG
 
 ### Sewing Studio
