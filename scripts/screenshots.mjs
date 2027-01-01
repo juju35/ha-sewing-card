@@ -2,15 +2,60 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
+// The example of the README, with the states of its entities.
 const MOCK_CFG = {
-  machine_hours: 4.5,
-  needle_hours: 8,
-  fabrics: [{ name: "Denim", meters: 3.5 }, { name: "Poplin", meters: 1.0 }],
-  threads: [{ name: "Ochre", color: "#d97706", spools: 3 }, { name: "Slate", color: "#475569", spools: 1 }],
-  patterns: [
-    { name: "Work Jacket", fabric: "Denim", meters: 2.4, thread: "Ochre" },
-    { name: "Wrap Apron", fabric: "Poplin", meters: 1.8, thread: "Slate" },
+  "needle_hours": 8,
+  "fabrics": [
+    {
+      "name": "Denim",
+      "meters": 3.5
+    },
+    {
+      "name": "Poplin",
+      "meters": 1
+    }
   ],
+  "threads": [
+    {
+      "name": "Ochre",
+      "color": "#d97706",
+      "spools": 3
+    },
+    {
+      "name": "Slate",
+      "color": "#475569",
+      "spools": 1
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Work Jacket",
+      "fabric": "Denim",
+      "meters": 2.4,
+      "thread": "Ochre"
+    },
+    {
+      "name": "Wrap Apron",
+      "fabric": "Poplin",
+      "meters": 1.8,
+      "thread": "Slate"
+    }
+  ],
+  "hours_entity": "sensor.sewing_machine_hours",
+  "needle_entity": "input_number.needle_changed_at",
+  "needle_type": "Universal 80/12"
+};
+const MOCK_STATES = {
+  "sensor.sewing_machine_hours": {
+    "state": "46.5",
+    "attributes": {
+      "unit_of_measurement": "h"
+    }
+  },
+  "input_number.needle_changed_at": {
+    "state": "42",
+    "attributes": {}
+  }
 };
 
 mkdirSync("screenshots", { recursive: true });
@@ -35,6 +80,8 @@ try {
     });
   });
 
+  // The captures do not follow the calendar.
+  await page.clock.setFixedTime(new Date("2027-01-02T10:00:00"));
   await page.goto("https://sewing.test/");
   await page.evaluate(() => {
     customElements.define(
@@ -59,14 +106,19 @@ try {
   for (const [name, tag, config] of shots) {
     for (const dark of [false, true]) {
       await page.evaluate(
-        async ({ tag, config, dark }) => {
+        async ({ tag, config, dark, states }) => {
           document.body.style.setProperty("--bg", dark ? "#11151b" : "#eef1f5");
           document.body.style.setProperty("--card-background-color", dark ? "#1c2128" : "#ffffff");
           document.body.style.setProperty("--primary-text-color", dark ? "#e6ebf2" : "#1c222b");
           document.body.style.setProperty("--secondary-text-color", dark ? "#9aa6b5" : "#5a6577");
           const el = document.createElement(tag);
           el.setConfig(config);
-          el.hass = { language: "en", states: {}, themes: { darkMode: dark } };
+          const hass = {
+            language: "en",
+            states,
+            themes: { darkMode: dark },
+          };
+          el.hass = hass;
           document.getElementById("root").replaceChildren(el);
           await new Promise((r) => setTimeout(r, 80));
           const freeze = (root) => {
@@ -78,7 +130,7 @@ try {
           };
           freeze(document);
         },
-        { tag, config, dark },
+        { tag, config, dark, states: MOCK_STATES },
       );
 
       const out = `screenshots/${name}${dark ? "-dark" : ""}.png`;
