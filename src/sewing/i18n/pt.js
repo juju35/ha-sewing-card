@@ -11,6 +11,7 @@ export default {
   zoom_out: "Voltar à vista compacta",
   ed_title: "Título",
   ed_layout: "Disposição",
+  ed_animations: "Animações",
   ed_illustration: "Mostrar ilustração",
   ed_illustration_theme: "Tema da ilustração",
   ed_needle_hours: "Intervalo agulha (horas)",

@@ -140,6 +140,7 @@ patterns:
 | `threads` | both | — | **YAML only.** The threads (see below) |
 | `patterns` | both | — | **YAML only.** The patterns (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The machine of the header sews, and stops when its needle is worn. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 
@@ -168,6 +169,14 @@ patterns:
 | `thread` | — | Name or colour of the thread it needs |
 
 ## Screenshots
+
+### Animations
+
+The machine sews while its needle is good:
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-sewing-card/main/screenshots/sewing.gif" alt="the machine sews while its needle is good, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-sewing-card/main/screenshots/sewing-dark.gif" alt="the machine sews while its needle is good, dark" width="380"> |
 
 ### Sewing Studio
 

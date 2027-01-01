@@ -11,6 +11,7 @@ export default {
   zoom_out: "Zurück zur kompakten Ansicht",
   ed_title: "Titel",
   ed_layout: "Ansicht",
+  ed_animations: "Animationen",
   ed_illustration: "Illustration anzeigen",
   ed_illustration_theme: "Illustrationsmotiv",
   ed_needle_hours: "Nadelintervall (Std.)",

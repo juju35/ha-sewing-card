@@ -11,6 +11,7 @@ export default {
   zoom_out: "Back to the compact view",
   ed_title: "Title",
   ed_layout: "Layout",
+  ed_animations: "Animations",
   ed_illustration: "Show illustration",
   ed_illustration_theme: "Illustration theme",
   ed_needle_hours: "Needle interval (hours)",

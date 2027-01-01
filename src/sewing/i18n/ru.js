@@ -11,6 +11,7 @@ export default {
   zoom_out: "Вернуться к компактному виду",
   ed_title: "Заголовок",
   ed_layout: "Макет",
+  ed_animations: "Анимации",
   ed_illustration: "Показать иллюстрацию",
   ed_illustration_theme: "Тема иллюстрации",
   ed_needle_hours: "Интервал иглы (часы)",
