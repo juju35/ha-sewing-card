@@ -20,7 +20,7 @@ export function sewingScene({ layout, night, uid }) {
   const oak = night ? "#4a3522" : "#b38352";
 
   if (layout === "stock") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${wall}"/>
       <g transform="translate(340,20)">
         <rect x="0" y="20" width="54" height="16" rx="8" fill="#0d9488"/>
@@ -35,7 +35,7 @@ export function sewingScene({ layout, night, uid }) {
   }
 
   if (layout === "machine") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${wall}"/>
       <g transform="translate(362,16)">
         <rect x="8" y="48" width="94" height="14" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
@@ -49,7 +49,7 @@ export function sewingScene({ layout, night, uid }) {
     </svg>`;
   }
 
-  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <defs>
       <pattern id="${id("ct")}" width="48" height="8" patternUnits="userSpaceOnUse">
         <rect width="48" height="8" fill="${oak}"/>
