@@ -105,7 +105,7 @@ button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes stitch { to { transform: translateY(-5px); } }
   @keyframes wheel { to { transform: rotate(360deg); } }
-  @keyframes seam { to { stroke-dashoffset: -3.4; } }
+  @keyframes seam { to { transform: translateX(3.4px); } }
   @keyframes cloth { to { transform: translate(9px, -1.25px); } }
   .scene .stitch { animation: stitch .45s ease-in-out infinite alternate; }
   .scene .wheel { transform-origin: 60px -44px; animation: wheel 3.6s linear infinite; }
