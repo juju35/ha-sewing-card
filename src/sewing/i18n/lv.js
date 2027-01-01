@@ -21,4 +21,6 @@ export default {
   theme_auto: "Automātiski (seko tēmai)",
   theme_day: "Diena",
   theme_night: "Nakts",
+  ed_hours_entity: "Mašīnas darba stundas",
+  ed_needle_entity: "Stundas pēdējās adatas maiņas laikā",
 };

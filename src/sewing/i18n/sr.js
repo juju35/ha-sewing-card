@@ -21,4 +21,6 @@ export default {
   theme_auto: "Аутоматски (прати тему)",
   theme_day: "Дан",
   theme_night: "Ноћ",
+  ed_hours_entity: "Сати рада машине",
+  ed_needle_entity: "Сати при последњој замени игле",
 };

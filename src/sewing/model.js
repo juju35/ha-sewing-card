@@ -8,9 +8,12 @@ const num = (v) => {
   return Number.isFinite(n) ? n : null;
 };
 
+const rows = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+
 export function matchPatterns(patterns = [], fabrics = [], threads = []) {
   const fabricMap = new Map(fabrics.map((f) => [String(f.name).toLowerCase(), num(f.meters) ?? 0]));
-  const threadSet = new Set(threads.filter((t) => (num(t.spools) ?? 1) > 0).map((t) => String(t.color || t.name).toLowerCase()));
+  // A pattern names its thread, or gives its colour.
+  const threadSet = new Set(threads.filter((t) => (num(t.spools) ?? 1) > 0).flatMap((t) => [t.name, t.color].filter(Boolean).map((v) => String(v).toLowerCase())));
   return patterns.map((p, idx) => {
     const needM = num(p.meters) ?? 1.5;
     const haveM = fabricMap.get(String(p.fabric || "").toLowerCase()) ?? 0;
@@ -30,18 +33,21 @@ export function matchPatterns(patterns = [], fabrics = [], threads = []) {
   });
 }
 
-export function machineStatus(config = {}, hass = null, needleReset = false) {
-  const states = hass?.states || {};
-  const hours = needleReset ? 0 : (config.hours_entity && states[config.hours_entity] ? num(states[config.hours_entity].state) : num(config.machine_hours)) ?? 6.5;
+// The hours of the needle: those of the machine since the last change, kept in `needle_entity`.
+export function machineStatus(config = {}, hass = null) {
+  const read = (id) => (id ? num(hass?.states?.[id]?.state) : null);
+  const total = config.hours_entity ? read(config.hours_entity) : num(config.machine_hours);
+  const hours = total == null ? null : Math.max(0, total - (read(config.needle_entity) ?? 0));
   const needleLimit = num(config.needle_hours) ?? 8;
-  const changeDue = hours >= needleLimit;
+  const changeDue = hours != null && hours >= needleLimit;
   return {
     name: config.machine_name || "Sewing Machine",
-    hours: Math.round(hours * 10) / 10,
+    total,
+    hours: hours == null ? null : Math.round(hours * 10) / 10,
     needleLimit,
-    needleType: config.needle_type || "Universal 80/12",
+    needleType: config.needle_type || "",
     changeDue,
-    tone: changeDue ? "alert" : hours >= needleLimit * 0.75 ? "amber" : "ok",
+    tone: changeDue ? "alert" : hours == null ? "idle" : hours >= needleLimit * 0.75 ? "amber" : "ok",
   };
 }
 
@@ -53,12 +59,13 @@ export function normalizeConfig(config = {}) {
     zoom: config.zoom !== false,
     title: config.title || "",
     machine_name: config.machine_name || "Sewing Machine",
-    machine_hours: num(config.machine_hours) ?? 6.5,
+    machine_hours: num(config.machine_hours),
     needle_hours: num(config.needle_hours) ?? 8,
-    needle_type: config.needle_type || "Universal 80/12",
+    needle_type: config.needle_type || "",
     hours_entity: config.hours_entity,
-    fabrics: Array.isArray(config.fabrics) ? config.fabrics : [],
-    threads: Array.isArray(config.threads) ? config.threads : [],
-    patterns: Array.isArray(config.patterns) ? config.patterns : [],
+    needle_entity: config.needle_entity,
+    fabrics: rows(config.fabrics),
+    threads: rows(config.threads),
+    patterns: rows(config.patterns),
   };
 }

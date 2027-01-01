@@ -21,4 +21,6 @@ export default {
   theme_auto: "Αυτόματα (ακολουθεί το θέμα)",
   theme_day: "Ημέρα",
   theme_night: "Νύχτα",
+  ed_hours_entity: "Ώρες μηχανής",
+  ed_needle_entity: "Ώρες στην τελευταία αλλαγή βελόνας",
 };

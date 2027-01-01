@@ -21,4 +21,6 @@ export default {
   theme_auto: "Automaticky (podle motivu)",
   theme_day: "Den",
   theme_night: "Noc",
+  ed_hours_entity: "Hodiny stroje",
+  ed_needle_entity: "Hodiny při poslední výměně jehly",
 };

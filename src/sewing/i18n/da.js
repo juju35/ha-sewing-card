@@ -21,4 +21,6 @@ export default {
   theme_auto: "Automatisk (følger temaet)",
   theme_day: "Dag",
   theme_night: "Nat",
+  ed_hours_entity: "Maskintimer",
+  ed_needle_entity: "Timer ved sidste nåleskift",
 };

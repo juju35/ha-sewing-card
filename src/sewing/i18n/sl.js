@@ -21,4 +21,6 @@ export default {
   theme_auto: "Samodejno (sledi temi)",
   theme_day: "Dan",
   theme_night: "Noč",
+  ed_hours_entity: "Ure delovanja stroja",
+  ed_needle_entity: "Ure ob zadnji menjavi igle",
 };

@@ -21,4 +21,6 @@ export default {
   theme_auto: "Automatikus (követi a témát)",
   theme_day: "Nappal",
   theme_night: "Éjszaka",
+  ed_hours_entity: "Gépórák",
+  ed_needle_entity: "Óraállás az utolsó tűcserekor",
 };

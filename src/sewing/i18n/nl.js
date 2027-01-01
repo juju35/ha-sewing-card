@@ -21,4 +21,6 @@ export default {
   theme_auto: "Automatisch (volgt het thema)",
   theme_day: "Dag",
   theme_night: "Nacht",
+  ed_hours_entity: "Machine-uren",
+  ed_needle_entity: "Uren bij de laatste naaldwissel",
 };

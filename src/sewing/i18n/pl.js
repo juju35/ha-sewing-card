@@ -21,4 +21,6 @@ export default {
   theme_auto: "Automatyczny (zgodny z motywem)",
   theme_day: "Dzień",
   theme_night: "Noc",
+  ed_hours_entity: "Godziny pracy maszyny",
+  ed_needle_entity: "Godziny przy ostatniej wymianie igły",
 };

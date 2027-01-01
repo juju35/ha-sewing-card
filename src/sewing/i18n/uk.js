@@ -21,4 +21,6 @@ export default {
   theme_auto: "Автоматично (за темою)",
   theme_day: "День",
   theme_night: "Ніч",
+  ed_hours_entity: "Години роботи машини",
+  ed_needle_entity: "Години під час останньої заміни голки",
 };

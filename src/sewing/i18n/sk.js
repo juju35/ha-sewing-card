@@ -21,4 +21,6 @@ export default {
   theme_auto: "Automaticky (podľa témy)",
   theme_day: "Deň",
   theme_night: "Noc",
+  ed_hours_entity: "Hodiny stroja",
+  ed_needle_entity: "Hodiny pri poslednej výmene ihly",
 };

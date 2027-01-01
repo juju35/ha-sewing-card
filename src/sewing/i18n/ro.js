@@ -21,4 +21,6 @@ export default {
   theme_auto: "Automat (urmează tema)",
   theme_day: "Zi",
   theme_night: "Noapte",
+  ed_hours_entity: "Ore de funcționare",
+  ed_needle_entity: "Ore la ultima schimbare a acului",
 };

@@ -1,20 +1,12 @@
+import { CardBase, esc } from "./base.js";
 import { SW_ICONS, sewingScene, svgPath, zoomButton } from "./scene.js";
 import { SW_CSS } from "./styles.js";
 import { machineStatus, matchPatterns, normalizeConfig } from "./model.js";
-import { STRINGS } from "./i18n/strings.js";
 
-export const swWords = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("-")[0]] || STRINGS.en;
+export class SewingCard extends CardBase {
+  static prefix = "sw";
+  static css = SW_CSS;
 
-const esc = (v) =>
-  String(v ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-
-let uidSeq = 0;
-
-export class SewingCard extends HTMLElement {
   static getStubConfig() {
     return {
       layout: "patterns",
@@ -33,80 +25,23 @@ export class SewingCard extends HTMLElement {
     return document.createElement("sewing-card-editor");
   }
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-    this._uid = `sw${++uidSeq}`;
-    this._content = null;
-    this._hassSig = null;
-    this._needleReset = false;
-    this.open = false;
+  _normalize(config) {
+    return normalizeConfig(config);
   }
 
-  setConfig(config) {
-    this._config = normalizeConfig(config);
-    this._content = null;
-    if (this._config.zoom === false) this.open = false;
-    this._render();
+  _watched() {
+    return [this._config.hours_entity, this._config.needle_entity].filter(Boolean);
   }
 
-  set hass(hass) {
-    this._hass = hass;
-    if (!this._config) return;
-    const sig = [hass?.language, Boolean(hass?.themes?.darkMode)];
-    if (this._hassSig && sig.every((v, i) => v === this._hassSig[i])) return;
-    this._hassSig = sig;
-    this._render();
-  }
-
-  get hass() {
-    return this._hass;
+  // A new needle: the hours of the machine are written in the helper that keeps them.
+  _act(target) {
+    if (!target.closest("[data-needle]")) return;
+    const entity = this._config.needle_entity;
+    this._hass.callService(entity.split(".")[0], "set_value", { value: machineStatus(this._config, this._hass).total }, { entity_id: entity });
   }
 
   getCardSize() {
     return this.mini && !this.open ? 2 : 5;
-  }
-
-  connectedCallback() {
-    this._render();
-  }
-
-  disconnectedCallback() {
-  }
-
-  _fill(className, html) {
-    const content = `${className}\n${html}`;
-    if (content === this._content) return false;
-    this._content = content;
-    let card = this.shadowRoot.querySelector("ha-card");
-    if (!card) {
-      this.shadowRoot.innerHTML = `<style>${SW_CSS}</style><ha-card class="${className}">${html}</ha-card>`;
-      card = this.shadowRoot.querySelector("ha-card");
-      card.addEventListener("click", (ev) => this._onClick(ev));
-      return true;
-    }
-    card.className = className;
-    card.innerHTML = html;
-    return true;
-  }
-
-  _onClick(ev) {
-    const zoom = ev.target.closest(".zoom");
-    if (zoom) {
-      ev.stopPropagation();
-      this.open = !this.open;
-      this._render();
-      if (ev.detail === 0) this.shadowRoot.querySelector(".zoom")?.focus({ preventScroll: true });
-      return;
-    }
-    if (ev.target.closest("[data-needle-reset]")) {
-      this._needleReset = true;
-      this._render();
-    }
-  }
-
-  _t(key) {
-    return swWords(this._hass)[key] ?? STRINGS.en[key] ?? key;
   }
 
   _patternsBody(matched) {
@@ -128,13 +63,13 @@ export class SewingCard extends HTMLElement {
   }
 
   _machineBody(m) {
-    const pct = Math.min(100, Math.round((m.hours / Math.max(1, m.needleLimit)) * 100));
+    const pct = Math.min(100, Math.round(((m.hours ?? 0) / Math.max(1, m.needleLimit)) * 100));
     return `<div class="tile tone-${m.tone}">
-      <div class="kv"><strong>${esc(m.name)}</strong><span class="sbadge">${m.hours} / ${m.needleLimit} h</span></div>
+      <div class="kv"><strong>${esc(m.name)}</strong><span class="sbadge">${m.hours ?? "—"} / ${m.needleLimit} h</span></div>
       <div class="kv" style="margin-top:4px"><span>${esc(m.needleType)}</span><span>${pct} %</span></div>
       <div class="prog"><span style="width:${pct}%"></span></div>
     </div>
-    <div style="display:flex;justify-content:flex-end"><button type="button" data-needle-reset="1">${esc(this._t("reset_needle"))}</button></div>`;
+    ${m.total != null && this._hass?.states?.[this._config.needle_entity] ? `<div style="display:flex;justify-content:flex-end"><button type="button" data-needle="1">${esc(this._t("reset_needle"))}</button></div>` : ""}`;
   }
 
   _render() {
@@ -144,11 +79,11 @@ export class SewingCard extends HTMLElement {
     const dark = Boolean(hass.themes?.darkMode);
     const night = cfg.illustration_theme === "auto" ? dark : cfg.illustration_theme === "night";
     const matched = matchPatterns(cfg.patterns, cfg.fabrics, cfg.threads);
-    const machine = machineStatus(cfg, hass, this._needleReset);
+    const machine = machineStatus(cfg, hass);
     const readyCount = matched.filter((p) => p.ready).length;
 
     const title = cfg.title || this._t("card_title");
-    const sub = `${readyCount}/${matched.length} ${this._t("patterns_ready")} · ${machine.hours} h`;
+    const sub = `${readyCount}/${matched.length} ${this._t("patterns_ready")}${machine.hours == null ? "" : ` · ${machine.hours} h`}`;
     const pillTxt = machine.changeDue ? this._t("needle_due") : this._t("studio_ok");
     const tone = machine.tone;
 
