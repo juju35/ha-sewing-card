@@ -100,4 +100,16 @@ button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
   .banner .scene { display: none; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* What moves in the header. « animations: false » stops it too (card-picker.js). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes stitch { to { transform: translateY(-5px); } }
+  @keyframes wheel { to { transform: rotate(360deg); } }
+  @keyframes seam { to { transform: translateX(3.4px); } }
+  @keyframes cloth { to { transform: translate(9px, -1.25px); } }
+  .scene .stitch { animation: stitch .45s ease-in-out infinite alternate; }
+  .scene .wheel { transform-origin: 60px -44px; animation: wheel 3.6s linear infinite; }
+  .scene .seam { animation: seam .9s linear infinite; }
+  .scene .cloth { animation: cloth 1.8s linear infinite; }
+}
 `;

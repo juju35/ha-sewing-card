@@ -11,6 +11,7 @@ export default {
   zoom_out: "Terug naar compacte weergave",
   ed_title: "Titel",
   ed_layout: "Indeling",
+  ed_animations: "Animaties",
   ed_illustration: "Illustratie tonen",
   ed_illustration_theme: "Illustratiethema",
   ed_needle_hours: "Naaldinterval (uur)",

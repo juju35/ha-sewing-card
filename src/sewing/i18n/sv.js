@@ -11,6 +11,7 @@ export default {
   zoom_out: "Tillbaka till kompakt vy",
   ed_title: "Titel",
   ed_layout: "Layout",
+  ed_animations: "Animationer",
   ed_illustration: "Visa illustration",
   ed_illustration_theme: "Illustrationstema",
   ed_needle_hours: "Nålintervall (timmar)",

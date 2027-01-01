@@ -56,3 +56,9 @@ test("the ground bar keeps one plain colour: the veil behind the title stops abo
   const veil = mod.SW_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
   assert.match(veil, /inset: 0 0 8px;/);
 });
+
+test("the machine stops when its needle is worn", () => {
+  const scene = (state) => sewingScene({ night: false, uid: "t1", ...state });
+  assert.match(scene({ needle: "ok" }), /class="stitch"/);
+  for (const needle of ["amber", "alert"]) assert.ok(!/class="(stitch|wheel|seam|cloth)"/.test(scene({ needle })));
+});

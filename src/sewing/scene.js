@@ -23,6 +23,8 @@ const drawSewing = ({ night, needle }) => {
     rect(x, y + h * 0.45, w, 1.6, frame) + rect(x - 5, y + h + 2, w + 10, 3, frame, 0.6) + line(`M${x - 5} ${y + h + 5}h${w + 10}M${x} ${y}v${h}`, edge, 0.6);
   const spool = (x, b, c, hi, s = 1) => place(x, b, rect(-5, -2, 10, 2, "#e6cf9f", 0.6) + rect(-5, -14, 10, 2, "#e6cf9f", 0.6) +
     rect(-4, -12, 8, 10, c) + rect(-3, -12, 1.8, 10, hi) + line("M-4-10.4H4M-4-8.4H4M-4-6.4H4M-4-4.4H4", "#1b2430", 0.4, 'opacity=".35"'), s);
+  // The machine sews while its needle is good: it stops when the needle is worn.
+  const sews = (name) => (needle === "amber" || needle === "alert" ? "" : name);
   const steel = { amber: "#f0a030", alert: "#e5383b" }[needle];
   const machine = place(412, 82, shadow(2, 0, 70, 0.34) + rect(-66, -9, 136, 9, "#8a5230", 1.4) + rect(-66, -9, 136, 1.6, "#c98a56", 0.8) +
     line("M-60-3.6H64", "#57301a", 0.7) + rect(-62, -14, 124, 5.4, "#20262b", 1.4) + rect(-62, -14, 124, 1.1, "#5a6771", 0.5) +
@@ -32,14 +34,13 @@ const drawSewing = ({ night, needle }) => {
   line("M-32-57Q-22-61-12-57T8-57T26-58M-12-57q2-3 4 0M8-57q-2 3-4 0M34-50Q44-44 40-34T44-20", "#e0a72e", 1.1) +
     [[-22, -58.4], [-2, -57], [16, -57.4], [41, -42], [42, -27]].map(([x, y]) => disc(x, y, 1.3, "#f4cf6a")).join("") +
 
-  rect(-49, -27, 10, 3, "#aab5bd") + line("M-44-24V-13", "#cfd8dd", 1.5) + shape("M-48-16H-40V-14H-48Z", "#aab5bd") +
+  rect(-49, -27, 10, 3, "#aab5bd") + `<g class="${sews("stitch")}">${line("M-44-24V-13", "#cfd8dd", 1.5)}</g>` + shape("M-48-16H-40V-14H-48Z", "#aab5bd") +
     disc(-44, -40, 3, "#aab5bd") + disc(-44, -40, 1.2, "#5a6771") + line("M-35-70Q-42-62-44-40V-16", "#e04f86", 0.6) +
   disc(60, -44, 14, "#20262b") + disc(60, -44, 14, "none", 'stroke="#e0a72e" stroke-width=".8"') + disc(60, -44, 9.4, "#8f9aa3") +
-    disc(60, -44, 7.6, "#20262b") + line("M60-52V-36M52-44H68", "#aab5bd", 1.6) + disc(60, -44, 2.4, "#e0a72e") +
+    disc(60, -44, 7.6, "#20262b") + line("M60-52V-36M52-44H68", "#aab5bd", 1.6, `class="${sews("wheel")}"`) + disc(60, -44, 2.4, "#e0a72e") +
     line("M50-52Q55-58 62-57", "#8f9aa3", 1.2) + place(-31, -64.6, line("M0 0V-15", "#aab5bd", 1)) + spool(-31, -65, "#e04f86", "#f7a8c6", 0.9) +
   shape("M-120 0Q-112-4-98-3.4L-62-13.6Q-40-17-22-14.6Q-8-12.6 6-14.4L10-13Q-20-11-44-12Q-60-10-76-4L-92 0Z", "#e78ab0") +
-    shape("M-120 0Q-112-4-98-3.4L-62-13.6Q-52-16-40-15.8Q-60-12-78-5L-92 0Z", "#f5b9d0") + times(8, (i) => disc(-100 +
-    i * 9, -2.4 - i * 1.25, 0.9, "#ffffff")) + line("M-44-13.4H6", "#fff3f8", 0.7, 'stroke-dasharray="2 1.4"'));
+    shape("M-120 0Q-112-4-98-3.4L-62-13.6Q-52-16-40-15.8Q-60-12-78-5L-92 0Z", "#f5b9d0") + `<g class="${sews("cloth")}">${times(8, (i) => disc(-100 + i * 9, -2.4 - i * 1.25, 0.9, "#ffffff"))}</g>` + line("M-44-13.4H6", "#fff3f8", 0.7, `class="${sews("seam")}" stroke-dasharray="2 1.4"`));
   const worn = steel ? line("M368 55V69", steel, 2.2) + disc(368, 42, 3, steel) + disc(368, 42, 1.2, "#ffffff") : "";
   return {
     sky: ["#f1dfe0", "#f7ebea"],

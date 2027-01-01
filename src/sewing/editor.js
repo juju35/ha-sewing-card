@@ -3,6 +3,7 @@ import { words } from "./base.js";
 const EDITOR_DEFAULTS = {
   layout: "patterns",
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   needle_hours: 8,
   zoom: true,
@@ -55,6 +56,7 @@ export class SewingCardEditor extends HTMLElement {
       { name: "needle_entity", selector: { entity: { domain: ["input_number", "number"] } } },
       { name: "needle_hours", selector: { number: { min: 2, max: 24, step: 1 } } },
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       select("illustration_theme", ["auto", "day", "night"], "theme_"),
       ...(this.mini ? [{ name: "zoom", selector: { boolean: {} } }] : []),
     ];
