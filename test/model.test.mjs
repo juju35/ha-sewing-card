@@ -32,3 +32,21 @@ test("a thread is found by its name or by its colour, and hours are never made u
   for (const thread of ["Ecru", "#eab308"]) assert.equal(matchPatterns([{ fabric: "Linen", meters: 2, thread }], fabrics, threads)[0].ready, true);
   assert.equal(machineStatus({}, null).hours, null);
 });
+
+test("an unavailable needle helper is not a last change at zero hours", () => {
+  const cfg = { machine_hours: 100, needle_entity: "input_number.needle" };
+  const status = machineStatus(cfg, { states: { "input_number.needle": { state: "unavailable" } } });
+  assert.equal(status.hours, null);
+  assert.equal(status.changeDue, false);
+  assert.equal(status.tone, "idle");
+});
+
+test("a needle helper never set can be, one that does not answer cannot", () => {
+  const card = Object.create(mod.SewingCard.prototype);
+  card._config = { needle_entity: "input_number.needle" };
+  const helper = { state: "unknown" };
+  card._hass = { states: { "input_number.needle": helper } };
+  assert.equal(card._canReset, true);
+  helper.state = "unavailable";
+  assert.equal(card._canReset, false);
+});

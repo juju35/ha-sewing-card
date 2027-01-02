@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 - 2027-01-02
+
+### Fixes
+- When the helper of the needle does not answer, its age is a dash instead of the hours of the machine. A helper never set can still be, with **Needle changed**
+
 ## 1.1.0 - 2027-01-01
 
 ### Features

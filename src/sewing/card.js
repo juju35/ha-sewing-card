@@ -33,6 +33,12 @@ export class SewingCard extends CardBase {
     return [this._config.hours_entity, this._config.needle_entity].filter(Boolean);
   }
 
+  // A helper that was never set can be: only one that does not answer cannot.
+  get _canReset() {
+    const helper = this._hass?.states?.[this._config.needle_entity];
+    return Boolean(helper && helper.state !== "unavailable");
+  }
+
   // A new needle: the hours of the machine are written in the helper that keeps them.
   _act(target) {
     if (!target.closest("[data-needle]")) return;
@@ -66,10 +72,10 @@ export class SewingCard extends CardBase {
     const pct = Math.min(100, Math.round(((m.hours ?? 0) / Math.max(1, m.needleLimit)) * 100));
     return `<div class="tile tone-${m.tone}">
       <div class="kv"><strong>${esc(m.name)}</strong><span class="sbadge">${m.hours ?? "—"} / ${m.needleLimit} h</span></div>
-      <div class="kv" style="margin-top:4px"><span>${esc(m.needleType)}</span><span>${pct} %</span></div>
+      <div class="kv" style="margin-top:4px"><span>${esc(m.needleType)}</span><span>${m.hours == null ? "—" : `${pct} %`}</span></div>
       <div class="prog"><span style="width:${pct}%"></span></div>
     </div>
-    ${m.total != null && this._hass?.states?.[this._config.needle_entity] ? `<div style="display:flex;justify-content:flex-end"><button type="button" data-needle="1">${esc(this._t("reset_needle"))}</button></div>` : ""}`;
+    ${m.total != null && this._canReset ? `<div style="display:flex;justify-content:flex-end"><button type="button" data-needle="1">${esc(this._t("reset_needle"))}</button></div>` : ""}`;
   }
 
   _render() {
