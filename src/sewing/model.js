@@ -3,7 +3,7 @@
 const LAYOUTS = new Set(["patterns", "stock", "machine"]);
 
 const num = (v) => {
-  if (v == null || v === "unavailable" || v === "unknown") return null;
+  if (v == null || String(v).trim() === "" || v === "unavailable" || v === "unknown") return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
 };
@@ -37,7 +37,8 @@ export function matchPatterns(patterns = [], fabrics = [], threads = []) {
 export function machineStatus(config = {}, hass = null) {
   const read = (id) => (id ? num(hass?.states?.[id]?.state) : null);
   const total = config.hours_entity ? read(config.hours_entity) : num(config.machine_hours);
-  const hours = total == null ? null : Math.max(0, total - (read(config.needle_entity) ?? 0));
+  const baseline = config.needle_entity ? read(config.needle_entity) : 0;
+  const hours = total == null || baseline == null ? null : Math.max(0, total - baseline);
   const needleLimit = num(config.needle_hours) ?? 8;
   const changeDue = hours != null && hours >= needleLimit;
   return {

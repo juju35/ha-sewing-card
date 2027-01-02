@@ -69,7 +69,7 @@ export class SewingCard extends CardBase {
       <div class="kv" style="margin-top:4px"><span>${esc(m.needleType)}</span><span>${pct} %</span></div>
       <div class="prog"><span style="width:${pct}%"></span></div>
     </div>
-    ${m.total != null && this._hass?.states?.[this._config.needle_entity] ? `<div style="display:flex;justify-content:flex-end"><button type="button" data-needle="1">${esc(this._t("reset_needle"))}</button></div>` : ""}`;
+    ${m.hours != null && this._hass?.states?.[this._config.needle_entity] ? `<div style="display:flex;justify-content:flex-end"><button type="button" data-needle="1">${esc(this._t("reset_needle"))}</button></div>` : ""}`;
   }
 
   _render() {
