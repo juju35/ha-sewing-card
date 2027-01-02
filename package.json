@@ -1,6 +1,6 @@
 {
   "name": "ha-sewing-card",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Lovelace card for a sewing studio in Home Assistant: fabric and thread stock, patterns, machine hours and needle changes",
   "repository": {
     "type": "git",
